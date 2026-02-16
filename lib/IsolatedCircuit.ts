@@ -207,10 +207,8 @@ export class IsolatedCircuit {
     const traverse = (component: PrimitiveComponent) => {
       for (const child of component.children) {
         if ((child as any)._isIsolatedSubcircuit) {
-          // Found an isolated subcircuit - add it and don't traverse deeper
           result.push(child as Subcircuit)
         } else if (child.children.length > 0) {
-          // Not isolated - traverse into children
           traverse(child)
         }
       }
